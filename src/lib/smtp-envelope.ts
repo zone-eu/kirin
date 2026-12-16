@@ -1,6 +1,8 @@
 import punycode from 'punycode.js';
 import type { Envelope, SmtpAddress, SmtpSession } from '../types.js';
 
+const NON_ASCII = /[\x80-\uFFFF]/;
+
 const replaceInvalidAddressCharacters = (value: string): string => {
     let result = '';
     let replacing = false;
@@ -45,7 +47,12 @@ export const normalizeAddress = (address: SmtpAddress | string | false | null | 
     let encodedDomain = domain;
 
     try {
-        encodedDomain = /[\x80-\uFFFF]/.test(user) ? punycode.toUnicode(domain.toLowerCase()) : punycode.toASCII(domain.toLowerCase());
+        const lowerDomain = domain.toLowerCase();
+        if (NON_ASCII.test(user)) {
+            encodedDomain = punycode.toUnicode(lowerDomain);
+        } else {
+            encodedDomain = NON_ASCII.test(lowerDomain) ? punycode.toASCII(lowerDomain) : lowerDomain;
+        }
     } catch {
         // Keep the domain as supplied if it can not be converted.
     }

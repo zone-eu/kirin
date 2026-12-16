@@ -412,6 +412,8 @@ describe('normalizeAddress', () => {
         assert.equal(normalizeAddress({ address: '<User@EXAMPLE.COM>' }), 'User@example.com');
         assert.equal(normalizeAddress({ address: 'first last@EXAMPLE.COM' }), '"first last"@example.com');
         assert.equal(normalizeAddress({ address: 'üser@TÄST.example' }), 'üser@täst.example');
+        assert.equal(normalizeAddress('user@EXAMPLE。COM'), 'user@example.com');
+        assert.equal(normalizeAddress('üser@XN--TST-QLA.example'), 'üser@täst.example');
     });
 });
 
@@ -421,6 +423,10 @@ describe('KirinTransaction', () => {
         transaction.setMessage(Buffer.from('Subject: test\n\nBody\r\n\r\nMore body'));
 
         assert.equal(transaction.bodyBuffer.toString(), 'Body\r\n\r\nMore body');
+
+        transaction.setMessage(Buffer.from('Subject: test\r\n\r\nBody\n\nMore body'));
+
+        assert.equal(transaction.bodyBuffer.toString(), 'Body\n\nMore body');
     });
 
     it('adds headers at the trailing, leading, and specified positions', () => {

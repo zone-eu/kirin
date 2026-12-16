@@ -54,8 +54,9 @@ const wrapAddress = (address: SmtpAddress | TransactionAddress | false | null | 
 /** Splits a raw RFC 5322 message without copying the underlying buffer. */
 const splitMessage = (buffer: Buffer): MessageParts => {
     const crlfIndex = buffer.indexOf(HEADER_BREAK_CRLF);
-    const lfIndex = buffer.indexOf(HEADER_BREAK_LF);
-    const useLf = crlfIndex < 0 || (lfIndex >= 0 && lfIndex < crlfIndex);
+    // An LF-only separator can win only if it comes before the CRLF separator.
+    const lfIndex = (crlfIndex < 0 ? buffer : buffer.subarray(0, crlfIndex)).indexOf(HEADER_BREAK_LF);
+    const useLf = lfIndex >= 0;
     const index = useLf ? lfIndex : crlfIndex;
     const separatorLength = useLf ? HEADER_BREAK_LF.length : HEADER_BREAK_CRLF.length;
 

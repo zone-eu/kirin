@@ -11,7 +11,7 @@ interface ConnectionRuntime {
 
 const isPrivateAddress = (address: string): boolean => {
     try {
-        const parsed = ipaddr.parse(address);
+        const parsed = address.includes(':') ? ipaddr.IPv6.parse(address) : ipaddr.IPv4.parse(address);
         return ['loopback', 'private', 'linkLocal', 'uniqueLocal', 'carrierGradeNat', 'unspecified'].includes(parsed.range());
     } catch {
         return false;
