@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/zone-eu/kirin/compare/v0.2.0...v0.3.0) (2026-12-16)
+
+
+### Features
+
+* optimize code, bump deps ([#15](https://github.com/zone-eu/kirin/issues/15)) ([a6b4c5f](https://github.com/zone-eu/kirin/commit/a6b4c5f19979e0e35f166bdb79c101ada4b5d8e1))
+
 ## [0.2.0](https://github.com/zone-eu/kirin/compare/v0.1.3...v0.2.0) (2026-10-26)
 
 
