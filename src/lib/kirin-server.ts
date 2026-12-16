@@ -226,8 +226,9 @@ export class KirinServer {
             },
             onRcptTo: (address, session, callback) => {
                 const connection = this.getConnection(session);
-                const transaction = connection.transaction || connection.resetTransaction();
-                transaction.syncEnvelope(session);
+                if (!connection.transaction) {
+                    connection.resetTransaction();
+                }
 
                 this.smtpHooks
                     .rcptTo(address, session)
@@ -237,7 +238,6 @@ export class KirinServer {
             onData: (stream, session, callback) => {
                 const connection = this.getConnection(session);
                 const transaction = connection.transaction || connection.resetTransaction();
-                transaction.syncEnvelope(session);
                 const chunks: Buffer[] = [];
 
                 let returned = false;
